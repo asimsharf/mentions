@@ -1,0 +1,23 @@
+<button
+  type="button"
+  class="mention-item"
+  [class.mention-item--alt]="altRow"
+  (click)="onClick()"
+>
+  <span class="mention-item__icon" aria-hidden="true">
+    <img [src]="iconPaths.mentionAvatar" width="16" height="16" alt="" aria-hidden="true" />
+  </span>
+  <div class="mention-item__content">
+    <span class="mention-item__text">
+      {{ 'message.mentionedInTransaction' | translate }}
+      @if (item.transactionId) {
+        <strong class="mention-item__txn mention-item__txn--link" (click)="onTransactionClick($event)" role="button" tabindex="0" (keydown.enter)="onTransactionClick($event)" (keydown.space)="onTransactionClick($event)">{{ item.transactionId }}</strong>
+      }
+      <span class="mention-item__from-wrap">{{ 'common.from' | translate }} <span class="mention-item__from" (click)="onUsernameClick($event)" role="button" tabindex="0" (keydown.enter)="onUsernameClick($event)" (keydown.space)="onUsernameClick($event)">{{ item.fromUsername }}</span></span>
+    </span>
+    <span class="mention-item__datetime">{{ item.dateTime }}</span>
+  </div>
+  <span class="mention-item__badge" [attr.data-priority]="item.priority">
+    {{ 'priority.' + item.priority | translate }}
+  </span>
+</button>

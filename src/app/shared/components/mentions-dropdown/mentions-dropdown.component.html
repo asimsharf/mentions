@@ -1,0 +1,41 @@
+@if (isOpen) {
+  <div class="mentions-dropdown__backdrop" (click)="closed.emit()"></div>
+  <div
+    class="mentions-dropdown"
+    role="dialog"
+    [attr.aria-label]="'common.mentions' | translate"
+    [style.top]="positionStyles.top"
+    [style.left]="positionStyles.left"
+  >
+    <div
+      class="mentions-dropdown__notch"
+      [style.marginLeft]="notchOffset"
+    ></div>
+    <div class="mentions-dropdown__header">
+      <h2 class="mentions-dropdown__title">{{ 'common.mentions' | translate }}</h2>
+      <button
+        type="button"
+        class="mentions-dropdown__mark-read"
+        (click)="onMarkAllRead()"
+      >
+        {{ 'common.markAllAsRead' | translate }}
+      </button>
+    </div>
+    <div class="mentions-dropdown__list">
+      @for (item of items; track item.id; let i = $index) {
+        <app-mention-item
+          [item]="item"
+          [altRow]="i % 2 === 1"
+          (itemClick)="onItemClick($event)"
+          (usernameClick)="onUsernameClick($event)"
+          (transactionClick)="onTransactionClick($event)"
+        />
+      }
+    </div>
+    <div class="mentions-dropdown__footer">
+      <button type="button" class="mentions-dropdown__see-all" (click)="onSeeAll()">
+        {{ 'common.seeAll' | translate }}
+      </button>
+    </div>
+  </div>
+}

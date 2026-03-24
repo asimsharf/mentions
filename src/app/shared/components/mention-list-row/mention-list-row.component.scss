@@ -1,0 +1,141 @@
+// Match design spec: row 98.4px, padding 19.2px, gap 12.8px. Badge pill rx 12.4, h 24.8.
+$row-padding: 19.2px;
+$gap: 12.8px;
+$icon-size: 32px;
+$font-body: 16.688px;
+$font-date: 12px;
+$font-badge: 12.8px;
+$color-text: #334157;
+$color-date: #808896;
+$color-username: #2d8a5e;
+$color-brand: #00122D;
+$color-brand-alt: #00004E;
+$bg-icon: #f3f4f5;
+$bg-alt: rgba(191, 239, 191, 0.2);
+$border-row: rgba(209, 209, 214, 0.2);
+$badge-high-bg: #FFCCD2;
+$badge-medium-bg: #FFE2CC;
+$badge-normal-bg: #BFEFBF;
+$badge-radius: 12.4px;
+$badge-height: 24.8px;
+
+.mention-list-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: $gap;
+  width: 100%;
+  padding: $row-padding;
+  text-align: left;
+  border: none;
+  border-top: 0.8px solid $border-row;
+  background: #fff;
+  cursor: pointer;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  transition: background-color 0.15s ease;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  &--alt {
+    background: $bg-alt;
+  }
+
+  &:hover {
+    background-color: rgba(191, 239, 191, 0.25);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $icon-size;
+    height: $icon-size;
+    flex-shrink: 0;
+    background: $bg-icon;
+    border-radius: 50%;
+    color: $color-brand;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__text {
+    font-size: $font-body;
+    line-height: 29px;
+    color: $color-text;
+    font-weight: 400;
+  }
+
+  &__txn {
+    font-weight: 700;
+
+    &--link {
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+  }
+
+  &__from-wrap {
+    margin-left: 0.35em;
+  }
+
+  &__from {
+    color: $color-username;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  &__datetime {
+    font-size: $font-date;
+    line-height: 29px;
+    color: $color-date;
+    font-weight: 500;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $badge-height;
+    padding: 0 12px;
+    font-size: $font-badge;
+    font-weight: 500;
+    line-height: 1.2;
+    border-radius: $badge-radius;
+    white-space: nowrap;
+
+    &[data-priority='High'] {
+      background: $badge-high-bg;
+      color: $color-brand;
+    }
+
+    &[data-priority='Medium'] {
+      background: $badge-medium-bg;
+      color: $color-brand-alt;
+    }
+
+    &[data-priority='Normal'] {
+      background: $badge-normal-bg;
+      color: $color-brand;
+    }
+  }
+}

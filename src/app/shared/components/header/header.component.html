@@ -1,0 +1,51 @@
+<header class="header">
+  <div class="header__inner">
+    <button
+      #mentionsTrigger
+      type="button"
+      class="header__btn header__btn--icon"
+      [attr.aria-label]="'header.mentions' | translate"
+      (click)="toggleMentions()"
+    >
+      <img [src]="iconPaths.headerMessage" class="header__icon" alt="" aria-hidden="true" />
+      @if (hasUnread) {
+        <span class="header__dot" aria-hidden="true"></span>
+      }
+    </button>
+
+    <button type="button" class="header__btn header__btn--icon" [attr.aria-label]="'header.calendar' | translate">
+      <img [src]="iconPaths.headerCalendar" class="header__icon" alt="" aria-hidden="true" />
+    </button>
+
+    <button type="button" class="header__btn header__btn--icon" [attr.aria-label]="'header.workflow' | translate">
+      <img [src]="iconPaths.headerWorkflow" class="header__icon" alt="" aria-hidden="true" />
+    </button>
+
+    <button
+      type="button"
+      class="header__pill header__pill--lang"
+      [attr.aria-label]="'Switch to ' + languageSwitchLabel"
+      (click)="toggleLanguage()"
+    >
+      {{ languageSwitchLabel }}
+    </button>
+
+    <button type="button" class="header__btn header__btn--icon" [attr.aria-label]="'header.document' | translate">
+      <img [src]="iconPaths.headerDocument" class="header__icon" alt="" aria-hidden="true" />
+    </button>
+
+    <button type="button" class="header__btn header__btn--avatar" [attr.aria-label]="'header.userMenu' | translate">
+      <span class="header__avatar">U</span>
+    </button>
+  </div>
+
+  <app-mentions-dropdown
+    [isOpen]="mentionsOpen"
+    [items]="mentionItems"
+    [anchorElement]="mentionsAnchor"
+    (closed)="closeMentions()"
+    (markAllRead)="onMarkAllRead()"
+    (seeAll)="onSeeAll()"
+    (itemClick)="onMentionItemClick($event)"
+  />
+</header>

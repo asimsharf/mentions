@@ -1,0 +1,32 @@
+{
+  "common": {
+    "mentions": "الإشارات",
+    "markAllAsRead": "تحديد الكل كمقروء",
+    "seeAll": "عرض الكل",
+    "filter": "تصفية",
+    "sortByDate": "ترتيب حسب التاريخ",
+    "searchFor": "ابحث عن",
+    "previous": "سابق",
+    "next": "التالي",
+    "from": "من"
+  },
+  "tabs": {
+    "receivedMentions": "الملاحظات المستلمة",
+    "sentMentions": "الملاحظات المرسلة"
+  },
+  "priority": {
+    "High": "عالي",
+    "Medium": "متوسط",
+    "Normal": "عادي"
+  },
+  "message": {
+    "mentionedInTransaction": "لقد ذكرت في المعاملة "
+  },
+  "header": {
+    "mentions": "الإشارات",
+    "calendar": "التقويم",
+    "workflow": "سير العمل",
+    "document": "مستند",
+    "userMenu": "قائمة المستخدم"
+  }
+}

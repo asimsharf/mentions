@@ -1,1 +1,34 @@
-/* You can add global styles to this file, and also import other style files */
+/* Bootstrap 5 - prebuilt for layout utilities */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Typography: Ping AR + LT (if available), fallback Inter, Segoe UI, Arial */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-primary: 'Ping AR', 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+}
+
+/* RTL: Arabic layout support – dir is set by LocaleService */
+html[dir='rtl'] {
+  text-align: right;
+
+  body {
+    direction: rtl;
+  }
+}

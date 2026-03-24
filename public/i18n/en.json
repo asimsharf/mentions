@@ -1,0 +1,32 @@
+{
+  "common": {
+    "mentions": "Mentions",
+    "markAllAsRead": "Mark all as Read",
+    "seeAll": "See all",
+    "filter": "Filter",
+    "sortByDate": "Sort by date",
+    "searchFor": "Search for",
+    "previous": "Previous",
+    "next": "Next",
+    "from": "From"
+  },
+  "tabs": {
+    "receivedMentions": "Received mentions",
+    "sentMentions": "Sent mentions"
+  },
+  "priority": {
+    "High": "High",
+    "Medium": "Medium",
+    "Normal": "Normal"
+  },
+  "message": {
+    "mentionedInTransaction": "you have mentioned in transaction "
+  },
+  "header": {
+    "mentions": "Mentions",
+    "calendar": "Calendar",
+    "workflow": "Workflow",
+    "document": "Document",
+    "userMenu": "User menu"
+  }
+}

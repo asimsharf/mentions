@@ -1,0 +1,108 @@
+<div class="mentions-list">
+  <header class="mentions-list__header">
+    <div class="mentions-list__header-row">
+      <div class="mentions-list__title-wrap">
+        <h1 class="mentions-list__title">{{ 'common.mentions' | translate }}</h1>
+      </div>
+      <div class="mentions-list__toolbar">
+        <div class="mentions-list__pills">
+          <button type="button" class="mentions-list__pill" [attr.aria-label]="'common.sortByDate' | translate">
+            <img [src]="iconPaths.sortByDate" class="mentions-list__pill-icon" width="18" height="15" alt="" aria-hidden="true" />
+            <span>{{ 'common.sortByDate' | translate }}</span>
+          </button>
+          <button type="button" class="mentions-list__pill" [attr.aria-label]="'common.filter' | translate">
+            <img [src]="iconPaths.filter" class="mentions-list__pill-icon" width="21" height="17" alt="" aria-hidden="true" />
+            <span>{{ 'common.filter' | translate }}</span>
+          </button>
+        </div>
+        <div class="mentions-list__search-wrap">
+          <img [src]="iconPaths.search" class="mentions-list__search-icon" width="20" height="20" alt="" aria-hidden="true" />
+          <input
+            type="search"
+            class="mentions-list__search"
+            [placeholder]="'common.searchFor' | translate"
+            [value]="searchQuery()"
+            (input)="onSearch($any($event.target).value)"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="mentions-list__mark-read-wrap">
+      <button type="button" class="mentions-list__mark-read" (click)="onMarkAllRead()">
+        {{ 'common.markAllAsRead' | translate }}
+      </button>
+    </div>
+  </header>
+
+  <nav class="mentions-list__tabs" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      class="mentions-list__tab"
+      [class.mentions-list__tab--active]="activeTab() === 'all'"
+      (click)="setTab('all')"
+    >
+      {{ 'tabs.receivedMentions' | translate }}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="mentions-list__tab"
+      [class.mentions-list__tab--active]="activeTab() === 'read'"
+      (click)="setTab('read')"
+    >
+      {{ 'tabs.sentMentions' | translate }}
+    </button>
+  </nav>
+
+  <section class="mentions-list__card">
+    <div class="mentions-list__rows">
+      @for (item of items(); track item.id; let i = $index) {
+        <app-mention-list-row
+          [item]="item"
+          [altRow]="isAltRow(i)"
+          (rowClick)="onRowClick($event)"
+          (usernameClick)="onUsernameClick($event)"
+          (transactionClick)="onTransactionClick($event)"
+        />
+      }
+    </div>
+
+    <footer class="mentions-list__pagination">
+      <div class="mentions-list__pagination-left">
+        <button
+          type="button"
+          class="mentions-list__pagination-btn"
+          (click)="onPrevious()"
+          [disabled]="currentPage() <= 1"
+        >
+          <img [src]="iconPaths.paginationPrev" width="15" height="13" alt="" aria-hidden="true" />
+          <span>{{ 'common.previous' | translate }}</span>
+        </button>
+      </div>
+      <div class="mentions-list__pagination-numbers">
+        @for (num of pageNumbers; track num) {
+          <button
+            type="button"
+            class="mentions-list__page-num"
+            [class.mentions-list__page-num--active]="currentPage() === num"
+            (click)="setPage(num)"
+          >
+            {{ num }}
+          </button>
+        }
+      </div>
+      <div class="mentions-list__pagination-right">
+        <button
+          type="button"
+          class="mentions-list__pagination-btn"
+          (click)="onNext()"
+          [disabled]="currentPage() >= 7"
+        >
+          <span>{{ 'common.next' | translate }}</span>
+          <img [src]="iconPaths.paginationNext" width="15" height="13" alt="" aria-hidden="true" />
+        </button>
+      </div>
+    </footer>
+  </section>
+</div>

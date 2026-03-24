@@ -1,0 +1,104 @@
+// Design tokens
+$panel-width: 488.8px;
+$border-radius: 19.2px;
+$footer-height: 68.4px;
+$gap: 12.8px;
+$font-size-body: 16.688px;
+$color-heading: #1a2744;
+$color-body: #5c6b7e;
+$row-alt-bg: rgba(123, 201, 154, 0.08);
+
+.mentions-dropdown__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: transparent;
+}
+
+.mentions-dropdown {
+  position: fixed;
+  z-index: 1000;
+  width: $panel-width;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border-radius: $border-radius;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08),
+    0 10px 20px -4px rgba(0, 0, 0, 0.12),
+    0 24px 48px -12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+
+  // Notch / arrow above panel (CSS triangle); marginLeft set via notchOffset
+  &__notch {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid #fff;
+    filter: drop-shadow(0 -2px 2px rgba(0, 0, 0, 0.06));
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $gap 19.2px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-body;
+    font-weight: 600;
+    color: $color-heading;
+  }
+
+  &__mark-read {
+    font-size: $font-size-body;
+    color: $color-body;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 4px 0;
+
+    &:hover {
+      color: $color-heading;
+    }
+  }
+
+  &__list {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $footer-height;
+    padding: $gap 19.2px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  &__see-all {
+    font-size: $font-size-body;
+    color: $color-heading;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 4px 8px;
+
+    &:hover {
+      color: #151f38;
+    }
+  }
+}
